@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="style.css" rel="stylesheet"/>
+    <link href="responsive.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg container navbarctn">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Vaccination.ng</span></a>
+            <button class="navbar-toggler" type="button" >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact us</a>
+                    </li>
+                </ul>
+                <button class="btn btn-check-status" type="button">Check Status</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pt-5 underhd" style="background-color: #1a2b6b;">
+        <div class="row">
+         <div class="col-md-6">
+          <h6 class="pt-5" style="color: #17C2EC;">
+           Get Vaccinated. Boost your Immune System
+          </h6>
+          <h1 style="color: #FFF;">
+           COVID-19 Vaccination Got Easier With,
+           <span class="highlight">
+            Vaccination.ng
+           </span>
+          </h1>
+          <p style="color: #FFFFFFB2;margin-top: 40px">
+           Vaccination.ng will help you find the nearest centre for vaccination, in all 36 states in Nigeria.
+          </p>
+          <div class="mt-4">
+           <button class="btn btn-custom me-3" onclick="onBtnClickGetVaccine()">
+            Get Vaccine
+           </button>
+           <button class="btn btn-outline-custom" onclick="onBtnGetAQuote()">
+            Help Centre
+           </button>
+          </div>
+         </div>
+         <div class="col-md-6 text-center">
+        <div class="image-container">
+        <img alt="" class="img-fluid"  src="images/unsplash_wnSEwHMhxho.png" style="position: relative;"/>
+        <img class="3-bs-img img-uhd" src="images/Group 21.png"   alt="" style="position: relative; bottom: 45px;right: 90px;"/>
+        <img src="images/coronavirus-2996952-2495219.png" alt="" style="position: relative;background-color: #FFF;bottom: 350px;left: 120px;"/>
+        <img src="images/doctor-taking-safety-measures-for-corona-2996940-2495209.png" alt=""style="position: relative;bottom: 350px;right: 490px;background-color: #FFF;"/>
+
+        </div>
+        </div>
+        </div>
+        
+        <div class="cardDay">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="images/Group 6.png" alt="">
+                    <div class="info ms-3">
+                        <div>Location</div>
+                        <span>Ikeja Lagos, Nigeria</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <img src="images/Group 7.png" alt="">
+                    <div class="info ms-3">
+                        <div>Date</div>
+                        <span>29 February, 2022</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <img src="images/Group 9.png" alt="" >
+                    <div class="info ms-3">
+                        <div>Vaccine Type</div>
+                        <span>Moderna</span>
+                    </div>
+                </div>
+                <button class="btn-submit">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="logo-container container logoctn">
+        <img alt="" height="50" src="images/Moderna_logo 1.png" width="100"/>
+        <img alt="" height="50" src="images/Pfizer_(2021) 1.png" width="100"/>
+        <img alt="" height="50" src="images/yellow-logo-zeneca-pharmaceutical-industry-brand 1.png" width="100"/>
+        <img alt="" height="50" src="images/sinovac1336 1.png" width="100"/>
+    </div>
+    <div class="container checkcvCtn" style="background-color: #0B153C;height: 250px;">
+        <hr>
+        <hr>
+        <div class="containerCheck  mx-auto " style="margin-top: 10px;">
+            <h5 style="color: #FFF;">Check your COVID-19 result on our Database</h5>
+            <hr>
+            <form class="d-flex justify-content-center align-items-center mt-3">
+                <input type="text" class="form-control me-2 chu-trang"  placeholder="Username" id="input-usernameCheck" style="border: 2px solid #ccc;">
+                <input type="text" class="form-control me-2 chu-trang" placeholder="NIK Number" id="input-phoneCheck" style="border: 2px solid #ccc;" >
+                <button type="button" class="btn btn-dark" onclick="onBtnCheckInfoUser()">Check</button>
+            </form>
+            <div class="mt-3">
+                <p style="color: #17C2EC;">Need a certificate for your COVID-19 result? Please <u href="#" class="link" >click here</u></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container whyGetVcnCtn" style="background-color: #0B153C;">
+        <div class="row">
+            <div class="col-12">
+                <div class="header">
+                    <div>
+                        <h1 class="main-title" style="color: #FFF;">Why get vaccinated <br>today?</h1>
+                    </div>
+                    <div class="sub-title-container">
+                        <p class="sub-title text-start" >Magna adipiscing at elit et ornare lectus nibh lorem.<br>Ac, sed ac lorem pellentesque vestibulum risus mattis.<br>In molestie condimentum malesuada non.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="highlight-card">
+                    <div class="cardD-first">
+                        <div class="">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="images/Group 31 (2).png" alt="">
+                            </div>
+                            <h5 class="mt-5">Protects your immune system against viruses</h5>
+                            <p class="mt-5" >Vulit et consectetur mauris, orci amet, faucibus. Sit turpis fringilla ipsum pretium, dictum. Dolor eget vel nulla lorem ac.</p>
+                            <a href="#" class="mt-5">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="col-md-4 " >
+                <div class="card-container" style="margin-left: 30px;margin-top: 150px;">
+                    <div class="cardD">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="images/Group 31 (1).png" alt="">
+                        </div>
+                        <h5 class="mt-5">Minimize the spread of the Virus</h5>
+                        <a href="#">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-container" style="margin-top: 150px;">
+                    <div class="cardD">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="images/Group 31.png" alt="">
+                        </div>
+                        <h5 class="mt-5">Protect yourself</h5>
+                        <a href="#">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 geturVcnCtn">
+        <div class="row">
+         <div class="col-md-6">
+          <h1 id="vaccine-registration">
+           Get your vaccine
+           <br/>
+           registration today
+          </h1>
+          <form>
+           <div class="mb-3">
+            <label class="form-label" for="fullName" style="color: #000;
+            font-family: Montserrat;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;">
+             Patient's Full Name
+            </label>
+            <input class="form-control" id="fullName" placeholder="Full name" type="text" style="border-radius: 20px;background: rgba(11, 21, 60, 0.15);"/>
+           </div>
+           <div class="mb-3">
+            <label class="form-label" for="phoneNumber" style="color: #000;
+            font-family: Montserrat;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;">
+
+             Mobile Number
+            </label>
+            <small class="form-text text-muted d-block">
+             Notifications for appointment and reminders will be sent to this
+             <br/>
+             provided number
+            </small>
+            <div class="d-flex">
+                <div class="input-group flex-grow-1">
+                    <span class="input-group-text">
+                      <div class="country-flag"></div>
+                      <span class="dropdown-icon">&#x25BC;</span>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Phone number" id="input-phone">
+                    
+                </div>
+                <button class="btn btn-info ms-2" type="button">
+                    Verify
+                </button>
+            </div>
+           </div>
+           <button class="btn btn-primary" type="button" onclick="onBtnCreateVacineRegistration()">
+            Submit
+           </button>
+          </form>
+          <p class="mt-3 text-center">
+           Already registered?
+           <a class="link" href="#">
+            Check your status
+           </a>
+          </p>
+         </div>
+         <div class="col-md-6">
+           <img style="width: 380px; height: 550px;border: none; margin-left: 60px;position: relative;" alt="" class="card-img-top"  src="images/Group 40.png" />
+           <img src="images/Group 41.png" style="position: relative;bottom: 100px;left: 160px;" alt="">
+         </div>
+        </div>
+    </div>
+
+    <div class="container text-center covid19-prevention-ctn" style="background-color: #0B153C;">
+        <div class="subtitle-covid">Covid-19 Prevention
+        <div class="title-covid">COVID-19 <span style="color: #FFFFFF;">Symptoms</span>
+        <div class="description-covid">
+            Adipiscing nec etiam tortor elit quisque. Arcu aliquet convallis aenean eu velit.<br>
+            Mi vestibulum, ullamcorper venenatis imperdiet augue arcu donec neque.
+        </div>
+        <div style="position: relative;">
+            <img src="images/unsplash_Dd6St65dfYw.png" style="margin-top: 80px;position: relative;width: 600px;" alt="">
+            <div  class="row dong-1" style="position: absolute;bottom: 370px;left: 300px;">
+                <div class="col-6">
+                    <img src="images/Group 59.png" alt="" style="position: relative;right: 120px;">
+                </div>
+                <div class="col-6">
+                    <img class="qua-trai-rps" src="images/Group 63.png" alt="" style="position: relative;left: 120px;" >
+                </div>
+            </div>
+
+            <div  class="row dong-2" style="position: absolute;bottom: 370px;left: 300px;">
+                <div class="col-6">
+                    <img src="images/Group 59.png" alt="" style="position: relative;right: 230px;top: 140px;">
+                </div>
+                <div class="col-6">
+                    <img class="qua-trai-rps" src="images/Group 63.png" alt="" style="position: relative;left: 230px;top: 140px;" >
+                </div>
+            </div>
+
+            <div  class="row dong-2" style="position: absolute;bottom: 370px;left: 300px;">
+                <div class="col-6">
+                    <img src="images/Group 59.png" alt="" style="position: relative;right: 280px;top: 280px;">
+                </div>
+                <div class="col-6">
+                    <img class="qua-trai-rps" src="images/Group 63.png" alt="" style="position: relative;left: 245px;top: 280px;" >
+                </div>
+            </div>
+        </div>
+     </div>
+    </div>
+    </div>
+    <div class="feedback-section container text-center feedback-rps">
+        <h2>FEEDBACK</h2>
+        <h1 class="mt-5">What our Patients Think</h1>
+        <p class="mt-5">Adipiscing nec etiam tortor elit quisque. Arcu aliquet convallis aenean eu velit. Mi vestibulum, ullamcorper venenatis imperdiet augue arcu donec neque.</p>
+
+        
+        <div class="row d-flex justify-content-around " style="margin-top: 100px;">
+            <div class="testimonial-card col-4">
+                <div class="header ">
+                    <img alt="Portrait of a smiling person with short hair" height="50"
+                        src="images/Rectangle 25.png"
+                        width="50" />
+                    <div>
+                        <div class="name text-start">
+                            Oyindamola Maja
+                        </div>
+                        <div class="location text-start">
+                            Badagry, Lagos
+                        </div>
+                    </div>
+                </div>
+                <div class="quote">
+                    “Been stressing about a close centre to get the<br>
+                    <a href="#" style="color: #00aaff;">
+                        covid-19
+                    </a>
+                    vaccine, until<br> i tried Vaccination.ng”
+                </div>
+            </div>
+
+            <div class="testimonial-card col-4 " style="background: #17C2EC;">
+                <div class="header ">
+                    <img alt="Portrait of a smiling person with short hair" height="50"
+                        src="images/Rectangle 24.png"
+                        width="50" />
+                    <div>
+                        <div class="name text-start">
+                            Okeowo Lekan
+                        </div>
+                        <div class="location text-start">
+                            Ikeja, Lagos
+                        </div>
+                    </div>
+                </div>
+                <div class="quote" style="color: white;">
+                    “Got my vaccine very close to my house.<br>
+                        Was very easy scheduling<br>
+                        an appointment.”
+                </div>
+            </div>
+
+            <div class="testimonial-card col-4">
+                <div class="header ">
+                    <img alt="Portrait of a smiling person with short hair" height="50"
+                        src="images/Rectangle 26.png"
+                        width="50" />
+                    <div>
+                        <div class="name text-start">
+                            Kafaru Temitope
+                        </div>
+                        <div class="location text-start">
+                            Obanikoro, Lagos
+                        </div>
+                    </div>
+                </div>
+                <div class="quote">
+                    “Been stressing about a close centre to get the<br>
+                    <a href="#" style="color: #00aaff;">
+                        covid-19
+                    </a>
+                    vaccine, until<br> i tried Vaccination.ng”
+                </div>
+            </div>
+        </div>
+        <br><br><br><br><br><br><br><br><br>
+        
+    </div>
+    
+    
+    <footer class="footer container footer-rps">
+        <div class="container text-center mx-auto" style="position: relative;bottom: 140px;left: 320px;">
+            <div class="quote-container">
+                <h1 id="ghiEmail">Get a quote</h1>
+                <p>Please do enter your email address below</p>
+                <div class="input-group">
+                    <input type="text" id="input-email" class="form-control" placeholder="lenux.ng@gmail.com" >
+                    <span class="input-group-text" id="sendButton"><i class="fas fa-paper-plane"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="#">Vaccination.ng</span></a>
+            <div class="footer-nav">
+                <ul class="navbar-nav d-flex flex-row mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Schedule</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact us</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="social-icons">
+                <ul class="navbar-nav d-flex flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fab fa-youtube"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fab fa-instagram"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fab fa-twitter"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fab fa-facebook-f"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+<script>
+    const gREQUEST_STATUS_OK = 200;
+    const gREQUEST_CREATE_OK = 201; // status 201 là tạo mới thành công
+    const gREQUEST_READY_STATUS_FINISH_AND_OK = 4;
+
+
+    function onBtnClickGetVaccine(){
+        const element = document.getElementById('vaccine-registration');
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+    function onBtnGetAQuote(){
+        //ghiEmail
+        const element = document.getElementById('ghiEmail');
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function onBtnCheckInfoUser(){
+        var vNguoiDangKyVaccine = {
+            fullName:"",
+            phone:""
+        }
+        thuThapDuLieuVacineCheck(vNguoiDangKyVaccine);
+        var vKetQuaKiemTra = kiemTraDuLieuVacine(vNguoiDangKyVaccine);
+
+        if (vKetQuaKiemTra){
+            // goi api
+            var vAPI_URL = `http://localhost:8000/users?fullName=${encodeURIComponent(vNguoiDangKyVaccine.fullName)}&phone=${encodeURIComponent(vNguoiDangKyVaccine.phone)}`;
+            var vXhttp = new XMLHttpRequest();
+
+            vXhttp.onreadystatechange = function () {
+                if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK && this.status == gREQUEST_STATUS_OK) {
+                    const user = JSON.parse(vXhttp.responseText);
+                    if (user && user.users && user.users.length > 0) {
+                    const userInfo = user.users[0]; // Lấy người dùng đầu tiên tìm thấy
+                    
+                    alert("Lấy thông tin user thành công, level là: " +  userInfo.status);
+                    } else {
+                        alert("Không tìm thấy người dùng");
+                    }
+                } else if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK) {
+                    console.error("Error retrieving user:", vXhttp.status, vXhttp.statusText);
+                }
+            };
+
+            vXhttp.open("GET", vAPI_URL, true);
+            vXhttp.send(); 
+        }
+    }
+    
+    
+    function thuThapDuLieuVacineCheck(paramObject){
+        var vInputFullname = document.getElementById("input-usernameCheck");
+        var vInputPhone= document.getElementById("input-phoneCheck");
+
+        paramObject.fullName = vInputFullname.value.trim();
+        paramObject.phone = vInputPhone.value.trim();
+    }
+
+    
+    document.getElementById("sendButton").addEventListener("click", onClickContactEmail)
+    function onClickContactEmail(){
+        var vContactObject = {
+            email:"",
+        }
+        //thu thap du lieu 
+        var vInputEmail = document.getElementById("input-email");
+        vContactObject.email = vInputEmail.value.trim();
+
+        //kiem tra
+        var vKetQUaKiemTra = kiemTraDuLieuContact(vContactObject);
+
+        if (vKetQUaKiemTra){
+            //goi api
+            var vAPI_URL = "http://localhost:8000/contacts";
+            var vXhttp = new XMLHttpRequest();
+
+            vXhttp.onreadystatechange = function () {
+                if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK && this.status == gREQUEST_CREATE_OK) {
+                    console.log("Contact created successfully:", vXhttp.responseText);
+                    alert("Tạo contact thành công");
+                } else if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK) {
+                    console.error("Error creating contact:", vXhttp.status, vXhttp.statusText);
+                }
+            };
+
+            vXhttp.open("POST", vAPI_URL, true);
+            vXhttp.setRequestHeader("Content-Type", "application/json");
+            vXhttp.send(JSON.stringify(vContactObject));
+        
+        }
+    }
+    function kiemTraDuLieuContact(paramContact){
+        if(paramContact.email ===""){
+            alert("Không bỏ trống email");
+            return false;
+        }
+        if (!kiemTraEmail(paramContact.email)) {
+            alert("Email không hợp lệ");
+            return false;
+        }
+        return true;
+    }
+    function kiemTraEmail(email) {
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Biểu thức chính quy kiểm tra định dạng email
+        return regex.test(email); // Trả về true nếu hợp lệ, ngược lại false
+    }
+    function onBtnCreateVacineRegistration(){
+        var vNguoiDangKyVaccine = {
+            fullName:"",
+            phone:""
+        }
+        thuThapDuLieuVacine(vNguoiDangKyVaccine);
+
+        //kiem tra du lieu
+        var vKetQuaKiemTra = kiemTraDuLieuVacine(vNguoiDangKyVaccine);
+        if (vKetQuaKiemTra){
+            // goi api
+            var vAPI_URL = "http://localhost:8000/users";
+            var vXhttp = new XMLHttpRequest();
+            vXhttp.onreadystatechange = function () {
+            if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK && this.status == gREQUEST_CREATE_OK) {
+                console.log("User created successfully:", vXhttp.responseText);
+                alert("Tạo user thành công");
+            } else if (this.readyState == gREQUEST_READY_STATUS_FINISH_AND_OK) {
+                console.error("Error creating user:", vXhttp.status, vXhttp.statusText);
+            }
+        };
+
+        vXhttp.open("POST", vAPI_URL, true);
+        vXhttp.setRequestHeader("Content-Type", "application/json");
+        vXhttp.send(JSON.stringify(vNguoiDangKyVaccine));
+        }
+        
+    }
+    function thuThapDuLieuVacine(paramUser){
+        var vInputFullname = document.getElementById("fullName");
+        var vInputPhone= document.getElementById("input-phone");
+
+        paramUser.fullName = vInputFullname.value.trim();
+        paramUser.phone = vInputPhone.value.trim();
+    }
+    function kiemTraDuLieuVacine(paramUser){
+        if(paramUser.fullName === ""){
+            alert("Không bỏ trống fullname");
+            return false;
+        }
+        if(paramUser.phone === ""){
+            alert("Không bỏ trống phone");
+            return false;
+        }
+        if (!kiemTraSoDienThoai(paramUser.phone)) {
+            alert("Số điện thoại phải có từ 10 đến 12 chữ số");
+            return false;
+        }
+        return true;
+    }
+    function kiemTraSoDienThoai(soDienThoai) {
+        const regex = /^\d{10,12}$/; // Biểu thức chính quy để kiểm tra số từ 10 đến 12 chữ số
+        return regex.test(soDienThoai); // Trả về true nếu hợp lệ, ngược lại false
+    }
+    
+</script>
+</html>

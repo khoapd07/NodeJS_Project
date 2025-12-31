@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quản Lý Người Dùng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mt-3">
+            <h2>QUẢN LÝ NGƯỜI DÙNG</h2>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-success" id="btn-add-user"><i class="fa fa-plus"></i>&nbsp; Thêm Người Dùng Mới</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <table class="table table-bordered table-striped table-hover" id="user-table">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Fullname</th>
+                    <th>Phone</th>
+                    <th>Level</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+    <!-- Modal Thêm Người Dùng -->
+    <div id="create-user-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm Người Dùng Mới</h5>
+                    <button class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="input-create-fullname">Họ và Tên</label>
+                            <input type="text" id="input-create-fullname" placeholder="Nhập họ và tên" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-create-phone">Điện Thoại</label>
+                            <input type="text" id="input-create-phone" placeholder="Nhập số điện thoại" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-create-level">Level</label>
+                            <select id="select-create-level" class="form-control">
+                                <option value="Level 0">Level 0</option>
+                                <option value="Level 1">Level 1</option>
+                                <option value="Level 2">Level 2</option>
+                                <option value="Level 3">Level 3</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btn-create-user">Thêm</button>
+                    <button class="btn btn-secondary" id="btn-create-cancel" data-dismiss="modal">Hủy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sửa Người Dùng -->
+    <div id="update-user-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sửa Thông Tin Người Dùng</h5>
+                    <button class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="input-edit-fullname">Họ và Tên</label>
+                            <input type="text" id="input-edit-fullname" placeholder="Nhập họ và tên" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-edit-phone">Điện Thoại</label>
+                            <input type="text" id="input-edit-phone" placeholder="Nhập số điện thoại" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-edit-level">Level</label>
+                            <select id="select-edit-level" class="form-control">
+                                <option value="Level 0">Level 0</option>
+                                <option value="Level 1">Level 1</option>
+                                <option value="Level 2">Level 2</option>
+                                <option value="Level 3">Level 3</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btn-update-user">Cập Nhật</button>
+                    <button class="btn btn-secondary" id="btn-edit-cancel" data-dismiss="modal">Hủy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Xác Nhận Xóa -->
+    <div>
+        <div class="modal fade" tabindex="-1" id="delete-confirm-modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Xác Nhận Xóa</h5>
+                        <button class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Bạn có chắc chắn muốn xóa người dùng này không?</label>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" id="btn-confirm-delete-user">Xác Nhận</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+</body>
+<script>
+        /*** REGION 1 - Global variables - Vùng khai báo biến, hằng số, tham số TOÀN CỤC */
+var gUserId = 0;
+var gBASE_URL = "http://localhost:8000/users";
+const gCONTENT_TYPE = "application/json;charset=UTF-8";
+
+// Biến mảng hàng số chứa danh sách tên các thuộc tính
+const gDATA_COL = ["stt", "fullName", "phone", "status", "action"];
+
+// Biến mảng toàn cục định nghĩa chỉ số các cột tương ứng
+const gDATA_STT_COL = 0;
+const gDATA_FULL_NAME_COL = 1;
+const gDATA_PHONE_COL = 2;
+const gDATA_LEVEL_COL = 3;
+const gDATA_ACTION_COL = 4;
+
+// Khai báo DataTable & mapping columns
+var gUserTable = $("#user-table").DataTable({
+    columns: [
+        { data: gDATA_COL[gDATA_STT_COL] },
+        { data: gDATA_COL[gDATA_FULL_NAME_COL] },
+        { data: gDATA_COL[gDATA_PHONE_COL] },
+        { data: gDATA_COL[gDATA_LEVEL_COL] },
+        { data: gDATA_COL[gDATA_ACTION_COL] }
+    ],
+    columnDefs: [
+        { // Định nghĩa lại cột action
+            targets: gDATA_ACTION_COL,
+            defaultContent: `
+                <img class="edit-user" src="https://cdn0.iconfinder.com/data/icons/glyphpack/45/edit-alt-512.png" style="width: 20px;cursor:pointer;">
+                <img class="delete-user" src="https://cdn4.iconfinder.com/data/icons/complete-common-version-6-4/1024/trash-512.png" style="width: 20px;cursor:pointer;">
+            `
+        }
+    ]
+});
+
+/*** REGION 2 - Vùng gán / thực thi sự kiện cho các elements */
+$(document).ready(function () {
+    onPageLoading();
+});
+
+// Gán sự kiện cho nút thêm mới
+$("#btn-add-user").on("click", function(){
+    onBtnAddNewUserClick();
+});
+
+// Gán sự kiện cho sửa user
+$("#user-table").on("click", ".edit-user", function () {
+    onBtnEditUserClick(this);
+});
+
+// Gán sự kiện cho xóa user
+$("#user-table").on("click", ".delete-user", function () {
+    onBtnDeleteUserClick(this);
+});
+
+// Gán sự kiện cho nút tạo user trong modal
+$("#btn-create-user").on("click", function(){
+    onBtnCreateUserClick();
+});
+
+// Gán sự kiện cho nút sửa user trong modal
+$("#btn-update-user").on("click", function(){
+    onBtnUpdateUserClick();
+});
+
+// Gán sự kiện cho nút xác nhận xóa user
+$("#btn-confirm-delete-user").on("click", function (){
+    onBtnConfirmDeleteUserClick();
+});
+
+/*** REGION 3 - Event handlers - Vùng khai báo các hàm xử lý sự kiện */
+function onPageLoading(){
+    // 1 R: Read / load USER to DataTable
+    getAllUsers();
+}
+
+function onBtnAddNewUserClick(){
+    $("#create-user-modal").modal("show");
+}
+
+function onBtnEditUserClick(paramButton){
+    gUserId = getUserIdFromButton(paramButton);
+    if (gUserId) { 
+        getUserById(gUserId); 
+    } else {
+        console.error("ID người dùng không hợp lệ:", gUserId);
+       
+    }
+}
+
+function onBtnDeleteUserClick(paramButton){
+    gUserId = getUserIdFromButton(paramButton);
+    $("#delete-confirm-modal").modal("show");
+}
+
+function onBtnCreateUserClick(){
+    var userObj = {
+        fullName: $("#input-create-fullname").val().trim(),
+        phone: $("#input-create-phone").val().trim(),
+        status: $("#select-create-level").val()
+    };
+    if(kiemTraDuLieuTaoNguoiDung(userObj)){
+        $.ajax({
+            url: gBASE_URL,
+            type: "POST",
+            contentType: gCONTENT_TYPE,
+            data: JSON.stringify(userObj),
+            success: function () {
+                handleInsertUserSuccess();
+            },
+            error: function (paramErr) {
+                console.log(paramErr.status);
+            }
+        });
+    }
+    
+}
+//kiem tra du lieu
+function kiemTraDuLieuTaoNguoiDung(paramObj){
+    if(paramObj.fullName == ""){
+        alert("Không bỏ trống tên người dùng");
+        return false;
+    }
+    if(paramObj.phone == ""){
+        alert("Không bỏ trống số điện thoại");
+        return false;
+    }
+    if (!kiemTraSoDienThoai(paramObj.phone)) {
+        alert("Số điện thoại phải chứa từ 10 đến 12 chữ số");
+        return false;
+    }
+    return true;
+}
+function kiemTraSoDienThoai(phone) {
+    const regex = /^\d{10,12}$/; // Biểu thức chính quy cho số điện thoại từ 10 đến 12 chữ số
+    return regex.test(phone); // Trả về true nếu hợp lệ, ngược lại false
+}
+
+function onBtnUpdateUserClick(){
+    var userObj = {
+        fullName: $("#input-edit-fullname").val().trim(),
+        phone: $("#input-edit-phone").val().trim(),
+        status: $("#select-edit-level").val()
+    };
+    console.log(userObj.status)
+    if(kiemTraDuLieuTaoNguoiDung(userObj)){
+        $.ajax({
+            url: gBASE_URL + '/' + gUserId,
+            type: "PUT",
+            contentType: gCONTENT_TYPE,
+            data: JSON.stringify(userObj),
+            success: function () {
+                handleUpdateUserSuccess();
+            },
+            error: function (paramErr) {
+                console.log(paramErr.status);
+            }
+        });
+    }
+    
+}
+
+
+function onBtnConfirmDeleteUserClick(){
+    $.ajax({
+        url: gBASE_URL + '/' + gUserId,
+        type: "DELETE",
+        contentType: gCONTENT_TYPE,
+        success: function () {
+            handleDeleteUserSuccess();
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+}
+
+/*** REGION 4 - Common functions - Vùng khai báo hàm dùng chung trong toàn bộ chương trình */
+function getAllUsers(){
+    $.ajax({
+        url: gBASE_URL,
+        type: "GET",
+        success: function (response) {
+            console.log(response); // Kiểm tra dữ liệu trả về
+            if (Array.isArray(response.users)) { // Kiểm tra xem response.users có phải là mảng không
+                loadDataToUserTable(response.users); // Gọi hàm với mảng users
+            } else {
+                console.error("Dữ liệu không phải là mảng", response);
+                // Có thể thêm thông báo cho người dùng
+            }
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+}
+
+function loadDataToUserTable(paramUsers){
+    gUserTable.clear();
+    const formattedUsers = paramUsers.map((user, index) => {
+        return {
+            id: user._id,
+            stt: index + 1,
+            fullName: user.fullName,
+            phone: user.phone,
+            status: user.status,
+            action: null
+        };
+    });
+    gUserTable.rows.add(formattedUsers);
+    gUserTable.draw();
+}
+
+function handleInsertUserSuccess(){
+    alert("Thêm người dùng thành công!");
+    getAllUsers();
+    resetCreateUserForm();
+    $("#create-user-modal").modal("hide");
+}
+
+function handleUpdateUserSuccess(){
+    alert("Cập nhật người dùng thành công!");
+    getAllUsers();
+    $("#update-user-modal").modal("hide");
+}
+
+function handleDeleteUserSuccess(){
+    alert("Xóa người dùng thành công!");
+    getAllUsers();
+    $("#delete-confirm-modal").modal("hide");
+}
+
+function getUserIdFromButton(paramButton){
+    var vTableRow = $(paramButton).closest("tr");
+    var vUserRowData = gUserTable.row(vTableRow).data();
+    return vUserRowData ? vUserRowData.id : null;
+}
+
+function getUserById(paramUserId){
+    if (paramUserId) { // Kiểm tra xem paramUserId có hợp lệ không
+        console.log("id la "+ paramUserId)
+        $.ajax({
+            url: gBASE_URL + '/' + paramUserId,
+            type: "GET",
+            success: function (paramUser) {
+                console.log("User data received:", paramUser);
+                showUserDataToModal(paramUser);
+            },
+            error: function (paramErr) {
+                console.log(paramErr.status);
+            }
+        });
+        $("#update-user-modal").modal("show");
+    } else {
+        console.error("ID người dùng không hợp lệ:", paramUserId);
+    }
+}
+
+function showUserDataToModal(paramUserObj){
+    $("#input-edit-fullname").val(paramUserObj.user.fullName);
+    $("#input-edit-phone").val(paramUserObj.user.phone);
+    $("#input-edit-level").val(paramUserObj.user.status);
+}
+
+function resetCreateUserForm(){
+    $("#input-create-fullname").val("");
+    $("#input-create-phone").val("");
+    $("#input-create-level").val("");
+}
+
+</script>
+</html>

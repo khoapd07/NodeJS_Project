@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quản Lý Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mt-3">
+            <h2>QUẢN LÝ LIÊN HỆ</h2>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-success" id="btn-add-contact"><i class="fa fa-plus"></i>&nbsp; Thêm Liên Hệ Mới</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <table class="table table-bordered table-striped table-hover" id="contact-table">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+    <!-- Modal Thêm Liên Hệ -->
+    <div id="create-contact-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm Liên Hệ Mới</h5>
+                    <button class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="input-create-email">Email</label>
+                            <input type="email" id="input-create-email" placeholder="Nhập email" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btn-create-contact">Thêm</button>
+                    <button class="btn btn-secondary" id="btn-create-cancel" data-dismiss="modal">Hủy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Xác Nhận Xóa -->
+    <div>
+        <div class="modal fade" tabindex="-1" id="delete-confirm-modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Xác Nhận Xóa</h5>
+                        <button class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Bạn có chắc chắn muốn xóa liên hệ này không?</label>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-danger" id="btn-confirm-delete-contact">Xác Nhận</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sửa Liên Hệ -->
+    <div id="edit-contact-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sửa Liên Hệ</h5>
+                    <button class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="input-edit-email">Email</label>
+                            <input type="email" id="input-edit-email" placeholder="Nhập email" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btn-update-contact">Cập Nhật</button>
+                    <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+/*** REGION 1 - Global variables - Vùng khai báo biến, hằng số, tham số TOÀN CỤC */
+var gContactId = 0;
+var gBASE_URL = "http://localhost:8000/contacts";
+const gCONTENT_TYPE = "application/json;charset=UTF-8";
+const gDATA_COL = ["stt", "email", "action"];
+const gDATA_STT_COL = 0;
+const gDATA_EMAIL_COL = 1;
+const gDATA_ACTION_COL = 2;
+
+var gContactTable = $("#contact-table").DataTable({
+    columns: [
+        { data: gDATA_COL[gDATA_STT_COL] },
+        { data: gDATA_COL[gDATA_EMAIL_COL] },
+        { data: gDATA_COL[gDATA_ACTION_COL] }
+    ],
+    columnDefs: [
+        {
+            targets: gDATA_ACTION_COL,
+            defaultContent: `
+                <button class="btn btn-warning btn-sm edit-contact">Sửa</button>
+                <button class="btn btn-danger btn-sm delete-contact">Xóa</button>
+            `
+        }
+    ]
+});
+
+/*** REGION 2 - Vùng gán / thực thi sự kiện cho các elements */
+$(document).ready(function () {
+    onPageLoading();
+});
+
+$("#btn-add-contact").on("click", function(){
+    $("#create-contact-modal").modal("show");
+});
+
+$("#contact-table").on("click", ".edit-contact", function () {
+    onBtnEditContactClick(this);
+});
+
+$("#contact-table").on("click", ".delete-contact", function () {
+    onBtnDeleteContactClick(this);
+});
+
+
+
+
+
+//modal
+
+$("#btn-create-contact").on("click", function(){
+    onBtnCreateContactClick();
+});
+
+$("#btn-update-contact").on("click", function() {
+    onModalBtnEditContactClick();
+});
+
+$("#btn-confirm-delete-contact").on("click", function (){
+    onBtnConfirmDeleteContactClick();
+});
+
+/*** REGION 3 - Event handlers - Vùng khai báo các hàm xử lý sự kiện */
+function onPageLoading(){
+    getAllContacts();
+}
+
+function onBtnEditContactClick(paramButton){
+    gContactId = getContactIdFromButton(paramButton);
+    console.log("Contact được chọn có id là: ", gContactId);
+    getContactById(gContactId);
+    
+}
+
+function onBtnDeleteContactClick(paramButton){
+    gContactId = getContactIdFromButton(paramButton);
+    console.log("Contact được chọn có id là: ", gContactId);
+    $("#delete-confirm-modal").modal("show");
+}
+
+
+function onModalBtnEditContactClick(){
+    var updatedEmail = $("#input-edit-email").val().trim();
+    var updatedContact = { email: updatedEmail };
+
+    if (!kiemTraDuLieuNguoiDungSua(updatedEmail)) {
+        return; 
+    }
+
+    $.ajax({
+        url: gBASE_URL + '/' + gContactId,
+        type: "PUT",
+        contentType: gCONTENT_TYPE,
+        data: JSON.stringify(updatedContact),
+        success: function () {
+            alert("Cập nhật contact thành công!");
+            getAllContacts();
+            $("#edit-contact-modal").modal("hide");
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+}
+
+
+
+
+
+function onBtnCreateContactClick(){
+    var emailValue = $("#input-create-email").val().trim();
+    var contactObj = { email: emailValue };
+    var vKetQua = kiemTraDuLieuNguoiDung(emailValue);
+    if (vKetQua){
+        $.ajax({
+            url: gBASE_URL,
+            type: "POST",
+            contentType: gCONTENT_TYPE,
+            data: JSON.stringify(contactObj),
+            success: function () {
+                handleInsertContactSuccess();
+            },
+            error: function (paramErr) {
+                console.log(paramErr.status);
+            }
+        });
+    }
+    
+}
+
+function onBtnConfirmDeleteContactClick(){
+    $.ajax({
+        url: gBASE_URL + '/' + gContactId,
+        type: "DELETE",
+        contentType: gCONTENT_TYPE,
+        success: function () {
+            handleDeleteContactSuccess();
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+}
+
+/*** REGION 4 - Common funtions - Vùng khai báo hàm dùng chung trong toàn bộ chương trình*/
+function kiemTraDuLieuNguoiDungSua(paramEmail){
+    if (paramEmail === "") {
+        alert("Không bỏ trống email");
+        return false;
+    }
+    if (!kiemTraEmail(paramEmail)) {
+        alert("Email không đúng định dạng");
+        return false;
+    }
+    return true;
+}
+function kiemTraDuLieuNguoiDung(paramObj){
+    
+    if(paramObj == ""){
+        alert("Không bỏ trống email");
+        return false;
+    }
+    if (!kiemTraEmail(paramObj)) {
+        alert("Email không đúng định dạng");
+        return false;
+    }
+    return true;
+}
+function kiemTraEmail(paramEmail) {
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailPattern.test(paramEmail);
+}
+function getContactById(paramContactId) {
+    $.ajax({
+        url: gBASE_URL + '/' + paramContactId,
+        type: "GET",
+        success: function (paramContact) {
+            showContactDataToModal(paramContact.contact);
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+    $("#edit-contact-modal").modal("show");
+}
+function showContactDataToModal(paramContactObj) {
+    $("#input-edit-email").val(paramContactObj.email);
+}
+function getAllContacts(){
+    $.ajax({
+        url: gBASE_URL,
+        type: "GET",
+        success: function (response) {
+            loadDataToContactTable(response.contacts);
+        },
+        error: function (paramErr) {
+            console.log(paramErr.status);
+        }
+    });
+}
+
+function loadDataToContactTable(paramContacts){
+    gContactTable.clear();
+    const formattedContacts = paramContacts.map((contact, index) => {
+        return { id: contact._id, stt: index + 1, email: contact.email, action: null };
+    });
+    gContactTable.rows.add(formattedContacts);
+    gContactTable.draw();
+}
+
+function handleInsertContactSuccess(){
+    alert("Thêm contact thành công!");
+    getAllContacts();
+    $("#input-create-email").val("");
+    $("#create-contact-modal").modal("hide");
+}
+
+function handleDeleteContactSuccess(){
+    alert("Xóa contact thành công!");
+    getAllContacts();
+    $("#delete-confirm-modal").modal("hide");
+}
+
+function getContactIdFromButton(paramButton){
+    var vTableRow = $(paramButton).closest("tr");
+    var vContactRowData = gContactTable.row(vTableRow).data();
+    return vContactRowData ? vContactRowData.id : null;
+}
+
+</script>

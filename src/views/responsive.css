@@ -1,0 +1,36 @@
+@media (max-width: 375px) {
+    .navbarctn{
+        width: 1000px;
+    }
+    .underhd{
+        width: 1000px;
+    }
+    .img-uhd{
+        top: 290px;
+        left: -560px;
+    }
+    .logoctn{
+        width: 1000px;
+    }
+    .checkcvCtn{
+        width: 1000px;
+    }
+    .whyGetVcnCtn{
+        width: 1000px;
+    }
+    .geturVcnCtn{
+        width: 1000px;
+    }
+    .covid19-prevention-ctn{
+        width: 1000px;
+    }
+    .qua-trai-rps{
+        right: 1000px;
+    }
+    .feedback-rps{
+        width: 1000px;
+    }
+    .footer-rps{
+        width: 1000px;
+    }
+}
